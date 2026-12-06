@@ -1,2 +1,2 @@
-*.nix linguist-detectable=false
+*.nix linguist-vendored
 flake.lock linguist-generated=true
