@@ -1,0 +1,2 @@
+*.nix linguist-detectable=false
+flake.lock linguist-generated=true
