@@ -1,0 +1,26 @@
+{
+  "name": "cajueiro",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Self-hosted AI-report platform: catalogs as a security layer over SQL databases, Kysely REPL engine, MCP server, live dashboards",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "devEngines": {
+    "packageManager": {
+      "name": "nub",
+      "version": "^0.6.0",
+      "onFail": "warn"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p packages/core && tsc --noEmit -p packages/db && tsc --noEmit -p apps/mcp && tsc --noEmit -p apps/web",
+    "test": "nub --test \"packages/**/*.test.ts\" \"apps/**/*.test.ts\"",
+    "build": "nub run build -r"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

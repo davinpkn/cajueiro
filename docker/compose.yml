@@ -1,0 +1,35 @@
+# Cajueiro — deployment (WIP skeleton)
+#
+#   cp .env.example .env && docker compose up --build
+#
+# TODO: base image — prefer an official nub image if one exists,
+# else node:24 + `npm i -g @nubjs/nub` (nub's documented container path).
+
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-cajueiro}
+      POSTGRES_USER: ${POSTGRES_USER:-cajueiro}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-cajueiro}
+    volumes:
+      - cajueiro-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-cajueiro}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build: .
+    ports:
+      - "${CAJUEIRO_PORT:-3456}:3456"
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-cajueiro}:${POSTGRES_PASSWORD:-cajueiro}@db:5432/${POSTGRES_DB:-cajueiro}
+      SECRET_KEY: ${SECRET_KEY:?set SECRET_KEY in .env}
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  cajueiro-db:

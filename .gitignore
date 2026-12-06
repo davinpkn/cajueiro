@@ -1,0 +1,9 @@
+node_modules/
+dist/
+result
+.nub/
+.env
+.env.local
+*.db
+*.sqlite
+.DS_Store

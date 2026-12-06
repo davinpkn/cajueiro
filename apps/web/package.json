@@ -1,0 +1,17 @@
+{
+  "name": "@cajueiro/web",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@cajueiro/core": "*"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
